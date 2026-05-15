@@ -1,175 +1,58 @@
-# TAREA Unidad 1: Prueba de aplicaciones web y para dispositivos móviles
+# Sistema de Análisis de Cadenas
 
-## Índice
+Este proyecto consiste en una herramienta técnica desarrollada en Python para la gestión y análisis de listas de cadenas de texto. El sistema implementa un algoritmo específico para determinar la cadena de mayor longitud bajo criterios de prioridad alfabética y gestión de errores.
 
-- [Caso práctico](#caso-práctico)
-- [¿Qué te pedimos que hagas?](#qué-te-pedimos-que-hagas)
-	- [Apartado 1: Script](#apartado-1-script)
-		- [Crea un script que devuelva la cadena más larga de una lista de cadenas](#crea-un-script-que-devuelva-la-cadena-más-larga-de-una-lista-de-cadenas)
-	- [Apartado 2: Testing](#apartado-2-testing)
-		- [Crea un programa principal donde definiremos una clase llamada Test donde probaremos nuestro software](#crea-un-programa-principal-donde-definiremos-una-clase-llamada-test-donde-probaremos-nuestro-software)
-	- [Apartado 3: Verificación](#apartado-3-verificación)
-		- [Ejecuta el programa final y verifica si realmente el programa `mychar.py` se comporta como esperamos](#ejecuta-el-programa-final-y-verifica-si-realmente-el-programa-mycharpy-se-comporta-como-esperamos)
-		- [Si el programa que comprueba el código detecta un error, ¿nos reflejará qué dato está esperando y que ha recibido?](#si-el-programa-que-comprueba-el-código-detecta-un-error-nos-reflejará-qué-dato-está-esperando-y-que-ha-recibido)
-		- [¿Qué tipo de prueba hemos realizado?](#qué-tipo-de-prueba-hemos-realizado)
-- [Resultado](#resultado)
-	- [Calificación](#calificación)
-	- [Comentarios de retroalimentación y rúbrica](#comentarios-de-retroalimentación-y-rúbrica)
+## Información general
 
-<br>
+El software está diseñado para resolver problemas de selección de datos en colecciones de texto con el fin de que los resultados sean consistentes incluso en casos de empate o entradas vacías.
 
-## Caso práctico
+### Tecnologías utilizadas
 
-Julián cuando necesita comprobar parte de un código en Python usa la librería incluida por defecto en las distribuciones de Python llamada `unitest`.
+- **Lenguaje:** Python 3.10 o superior.
+- **Framework de pruebas:** `unittest` (librería estándar de Python).
+- **Entorno de ejecución:** Terminal de comandos / CLI.
 
-Tiene un pequeño programa que solicita por teclado 5 palabras y devuelve la más larga. Para ello crea una pequeña función que recibe una lista de cadenas y devuelve la que tiene mayor longitud.
+## Guía de despliegue
 
-Para comprobar que todo funciona correctamente, decide hacer un test del software, es decir quiere verificar que una parte del código se comporta de forma esperada, para ello crea un script que importará la librería unittest y comprobará si la función que ha desarrollado como mínimo funciona correctamente para  la lista `["a", "ab", "abc", "dddd", "abcd"]`.
+Sigue estos pasos para la correcta instalación y ejecución del programa en tu entorno local:
 
-## ¿Qué te pedimos que hagas?
+1. **Requisitos previos:**
+   Asegúrate de tener instalado Python 3 en tu sistema. Puedes verificarlo ejecutando:
+   ```bash
+   python --version
+	 ```
+2. **Ejecución del programa principal:**
+   Para ejecutar la lógica de usuario que solicita 5 palabras, utiliza el siguiente comando:
+   ```bash
+   python mychar.py
+   ```
+3. **Ejecución de la suite de pruebas**
+   Para validar la integridad del código y comprobar que todos los casos de prueba funcionan según lo previsto, ejecuta:
+   ```bash
+   python -m unittest test_mychar.py
+	 ```
 
-### Apartado 1: Script
+## Tabla de trazabilidad
 
-#### Crea un script que devuelva la cadena más larga de una lista de cadenas
+| Fecha      | Versión | Descripción de cambios                                                          |
+| :--------- | :------ | :------------------------------------------------------------------------------ |
+| 04/11/2025 | 1.0.0   | Creación del script `mychar.py` y lógica de la función `cadena_mas_larga`.          |
+| 05/11/2025 | 1.1.0   | Implementación de la clase `Test` y casos de prueba con `unittest`.                 |
+| 06/11/2025 | 1.2.0   | Optimización de la función para manejo de listas vacías y desempate alfabético. |
+| 10/05/2025 | 1.3.0   | Auditoría de seguridad y documentación final del `README`.                        |
 
->[!NOTE]
->Para realizar esta tarea es obligatorio que uses el lenguaje Python 3, por su facilidad y por el gran acceso a librerías de evaluación de software que posee. Si aún no has programado en Python, su inmersión te será sencilla y amigable.
+## Checklist de seguridad
 
->- Llamaremos a este script `mychar.py`.
->- Deberías de crear un programa con su estructura completa
->- Dentro de este programa crearemos una función llamada `cadena_mas_larga` que reciba una lista de cadenas y devuelva la cadena más larga de la lista.  Si dos o más cadenas tienen la misma longitud máxima, la función debe devolver la primera de ellas si las ordenamos alfabéticamente desde la A a la Z. Si la lista está vacía, la función debe devolver una cadena vacía ("").
->- En el mismo fichero `mychar.py`, crea un programa que solicite al usuario 5 palabras y devuelva la más larga usando la función anterior.
+Se han aplicado las siguientes medidas de seguridad y protección de archivos para mantener la limpieza y estabilidad del repositorio:
 
-```python
-def cadena_mas_larga(lista_cadenas):
-	if not lista_cadenas:
-		return ""
-	
-	# Encontrar la longitud máxima
-	longitud_max = max(len(cadena) for cadena in lista_cadenas)
-	
-	# Filtrar las cadenas que tienen la longitud máxima
-	cadenas_maximas = [
-		cadena 
-		for cadena in lista_cadenas 
-		if len(cadena) == long_maxima
-	]
-	
-	# Devolver la primera cadena en orden alfabético
-	return sorted(cadenas_maximas)[0]
+- **Archivo/Carpeta:** `__pycache__/`
+  - **Acción:** Ignorado mediante `.gitignore`.
+  - **Razón técnica:** Contiene archivos compilados de Python que son dependientes de la arquitectura del sistema. Su inclusión genera redundancia y conflictos en el control de versiones.
+  
+- **Archivo/Carpeta:** `venv/` o `.env/`
+  - **Acción:** Ignorado mediante `.gitignore`.
+  - **Razón técnica:** Los entornos virtuales contienen binarios locales y librerías instaladas que no deben ser compartidas. Cada despliegue debe generar su propio entorno basado en las especificaciones del proyecto.
 
-def main():
-	palabras = []
-	for _ in range(5):
-		palabra = input("Introduce una palabra: ")
-		palabras.append(palabra)
-
-	resultado = cadena_mas_larga(palabras)
-	print("La cadena más larga es:", resultado)
-
-if __name__ == "__main__":
-	main()
-```
-
----
-
-### Apartado 2: Testing
-
-#### Crea un programa principal donde definiremos una clase llamada `Test` donde probaremos nuestro software
-
->[!NOTE]
->Importaremos la librería de texto de software. En este caso, `unittest`.
->Crearemos nuestra clase (del tipo `unittest.TextCase`).
->Dentro de esta clase, definiremos, al menos, una función para reflejar el tipo de testeo que vamos a realizar. En este caso, tu objetivo es verificar que, para la lista `["a", "ab", "abc", "dddd", "abcd"]`, la función devuelva `"abcd"`.
->No olvides incluir todas aquellas comprobaciones que creas necesarias para testear que la función `cadena_mas_larga` funciona correctamente. No des por sentado que el programador puede hacer un "buen uso" de ella. Prepárala para "lo peor".
-
-```python
-import unittest
-from mychar import cadena_mas_larga
-
-class Test(unittest.TestCase):
-	def test_cadena_mas_larga(self):
-		# Caso básico
-		self.assertEqual(cadena_mas_larga(["a", "ab", "abc", "dddd", "abcd"]), "abcd")
-
-		# Caso con cadenas de la misma longitud
-		self.assertEqual(cadena_mas_larga(["abc", "def", "ghi"]), "abc")
-
-		# Caso con lista vacía
-		self.assertEqual(cadena_mas_larga([]), "")
-
-		# Caso con una sola cadena
-		self.assertEqual(cadena_mas_larga(["solo"]), "solo")
-
-		# Caso con múltiples cadenas de diferentes longitudes
-		self.assertEqual(cadena_mas_larga(["cort", "largo", "muylargo", "extralargo"]), "extralargo")
-
-		# Caso con cadenas que incluyen espacios
-		self.assertEqual(cadena_mas_larga(["a b", "ab c", "abc d"]), "abc d")
-
-		# Caso con cadenas numéricas
-		self.assertEqual(cadena_mas_larga(["123", "1234", "12"]), "1234")
-
-		# Caso con caracteres especiales
-		self.assertEqual(cadena_mas_larga(["!@#", "$%^&*", "()*+"]), "$%^&*")
-
-if __name__ == "__main__":
-	unittest.main()
-```
-
----
-
-### Apartado 3: Verificación
-
-#### Ejecuta el programa final y verifica si realmente el programa `mychar.py` se comporta como esperamos
-
-Procedemos a ejecutar el script para comprobar que funciona correctamente:
-
-![capturas/3-1.png]
-
-Como podemos apreciar, la cadena más larga es, efectivamente, **extralargo**.
-
-A continuación, ejecutamos los tests para comprobar si hay algún caso que falle:
-
-![capturas/3-2.png]
-
-De la misma forma, los tests funcionan correctamente, lo cual es el comportamiento esperado.
-
-#### Si el programa que comprueba el código detecta un error, ¿nos reflejará qué dato está esperando y que ha recibido?
-
-Vamos a modificar el archivo provisto en el apartado 2 para comprobar si se cumple lo que plantea el enunciado. En este caso, vamos a modificar el siguiente caso:
-
-```python
-# Caso con una sola cadena
-self.assertEqual(cadena_mas_larga(["a", "ab", "abc", "dddd", "abcd"]), "abcd")
-```
-
-Por este otro, el cual es **erróneo**:
-
-```python
-self.assertEqual(cadena_mas_larga(["a", "ab", "abc", "dddd", "abcd"]), "dddd")
-```
-
-Ejecutamos el programa con el cambio realizado:
-
-![capturas/3-3.png]
-
-Como podemos apreciar, el programa de testing nos detecta que hay un error en los tests. Refleja el dato que está esperando (`Expected: 'abcd'`) y el dato que ha recibido (`Received: 'dddd'`).
-
-#### ¿Qué tipo de prueba hemos realizado?
-
-Se trata de un test unitario, el cual es una pequeña pieza de código diseñada para probar de manera independiente una función o método específico de una aplicación (en este caso, `cadena_mas_larga`). 
-
-Los tests unitarios ayudan a verificar que cada componente del código funcione correctamente y que los cambios futuros no introduzcan errores.
-
----
-
-## Resultado
-
-### Calificación
-
-- / 10,00
-
-### Comentarios de retroalimentación y rúbrica
-
-![](rubrica.png)
+- **Archivo/Carpeta:** `mychar.py`
+  - **Accion:** Protegido por `test.py`.
+  - **Razón técnica:** `test.py` protege a `mychar.py` de escenarios adversos como entradas nulas, listas vacías o tipos de datos inesperados para evitar que el software se detenga de forma abrupta por errores no controlados.
