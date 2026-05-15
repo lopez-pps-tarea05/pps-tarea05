@@ -8,3 +8,6 @@ __pycache__/
 
 # Bases de datos locales o volátiles
 *.sqlite3
+
+# Archivos de configuración local
+*.env
