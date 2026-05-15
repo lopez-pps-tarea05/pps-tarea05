@@ -1,0 +1,13 @@
+# Ficheros de registro o depuración
+*.log
+
+# Entornos virtuales y caché de Python
+.venv/
+env/
+__pycache__/
+
+# Bases de datos locales o volátiles
+*.sqlite3
+
+# Archivos de configuración local
+*.env
